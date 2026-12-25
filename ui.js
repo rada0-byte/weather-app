@@ -8,12 +8,14 @@ const humidity = document.querySelector("#humidity");
 const windSpeed = document.querySelector("#wind-speed");
 const errorMessage = document.querySelector("#error-message");
 const searchButton = document.querySelector(".search-form button");
+const weatherIcon = document.querySelector("#weather-icon");
 
 export function setLoading(isLoading) {
   searchButton.disabled = isLoading;
 
   if (isLoading) {
     errorMessage.textContent = "";
+    weatherIcon.textContent = "";
     cityName.textContent = "Loading...";
     temperature.textContent = "-- °C";
     conditions.textContent = "";
@@ -22,7 +24,26 @@ export function setLoading(isLoading) {
   }
 }
 
+function getWeatherIcon(data) {
+  const weatherConditions = data.currentConditions.conditions.toLowerCase();
+
+  if (weatherConditions.includes("thunder")) {
+    return "⛈️";
+  } else if (weatherConditions.includes("snow")) {
+    return "❄️";
+  } else if (weatherConditions.includes("rain")) {
+    return "🌧️";
+  } else if (weatherConditions.includes("cloud")) {
+    return "☁️";
+  } else if (weatherConditions.includes("clear")) {
+    return "☀️";
+  } else {
+    return "🌤️";
+  }
+}
+
 export function displayWeatherData(data) {
+  weatherIcon.textContent = getWeatherIcon(data);
   cityName.textContent = data.resolvedAddress;
   temperature.textContent = `${data.currentConditions.temp} °C`;
   conditions.textContent = data.currentConditions.conditions;
