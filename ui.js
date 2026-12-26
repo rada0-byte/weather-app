@@ -20,10 +20,6 @@ const forecastContainer = document.querySelector("#forecast-container");
 let currentWeatherData = null;
 let currentUnit = "C";
 
-function celsiusToFahrenheit(celsius) {
-  return (celsius * 9) / 5 + 32;
-}
-
 export function setLoading(isLoading) {
   searchButton.disabled = isLoading;
 
@@ -95,6 +91,10 @@ function updateTemperatureDisplays() {
     tempLow.textContent = `${celsiusToFahrenheit(today.tempmin).toFixed(1)} °F`;
     tempHigh.textContent = `${celsiusToFahrenheit(today.tempmax).toFixed(1)} °F`;
   }
+}
+
+function celsiusToFahrenheit(celsius) {
+  return (celsius * 9) / 5 + 32;
 }
 
 unitToggle.addEventListener("click", () => {
