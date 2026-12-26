@@ -21,15 +21,27 @@
 
       <section class="weather-display">
         <h2 id="city-name">London</h2>
+        <p id="error-message"></p>
         <p id="weather-icon"></p>
         <p id="temperature">--°C</p>
-
         <p id="conditions">Weather conditions</p>
 
         <div class="weather-details">
           <p>Humidity: <span id="humidity">--%</span></p>
+          <p>Feels like: <span id="feels-like">-- °C</span></p>
+          <p>Conditions: <span id="conditions">--</span></p>
+          <p>Low: <span id="temp-low">-- °C</span></p>
+          <p>High: <span id="temp-high">-- °C</span></p>
           <p>Wind: <span id="wind-speed">-- km/h</span></p>
-          <p id="error-message"></p>
+        </div>
+
+        <button id="unit-toggle" type="button">Switch to °F</button>
+      </section>
+
+      <section class="forecast-section">
+        <h2>5-Day Forecast</h2>
+        <div id="forecast-container" class="forecast-container">
+          <!-- Forecast cards will be created here by JavaScript -->
         </div>
       </section>
     </main>
