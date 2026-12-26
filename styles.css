@@ -1,3 +1,5 @@
+/* ---------- GLOBAL STYLES ---------- */
+
 * {
   box-sizing: border-box;
   font-family: Arial, sans-serif;
@@ -5,61 +7,329 @@
 
 body {
   margin: 0;
-  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f1f8, #f5f8fc);
+  color: #243447;
 }
+
+/* ---------- MAIN CONTAINER ---------- */
+
 .weather-container {
   width: 100%;
-  height: 100vh;
-  background-color: #f0f0f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 20px;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 40px 20px;
 }
+
+/* ---------- SEARCH SECTION ---------- */
+
 .search-section {
   text-align: center;
   margin-bottom: 30px;
 }
 
+.search-section h1 {
+  font-size: 32px;
+  color: #243f5c;
+  margin-bottom: 20px;
+}
+
 .search-form {
   display: flex;
   gap: 10px;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .search-form input {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 1px solid #d6e1eb;
+  border-radius: 12px;
   font-size: 16px;
+  outline: none;
+}
+
+.search-form input:focus {
+  border-color: #5b9bd5;
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.15);
 }
 
 .search-form button {
-  padding: 12px 20px;
+  padding: 14px 22px;
   border: none;
-  border-radius: 8px;
-  background-color: #2563eb;
+  border-radius: 12px;
+  background: #397db5;
   color: white;
+  font-size: 15px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
+
+.search-form button:hover {
+  background: #286697;
+}
+
+/* ---------- CURRENT WEATHER ---------- */
 
 .weather-display {
   width: 100%;
-  max-width: 400px;
-  padding: 30px;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 35px;
   background: white;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(42, 75, 105, 0.08);
   text-align: center;
 }
 
+#city-name {
+  font-size: 26px;
+  color: #294966;
+  margin-top: 0;
+}
+
+#weather-icon {
+  font-size: 65px;
+  margin: 15px 0;
+}
+
 #temperature {
-  font-size: 48px;
+  font-size: 64px;
+  font-weight: bold;
+  color: #243f5c;
+  margin: 10px 0;
+}
+
+#conditions {
+  color: #71869a;
+  font-size: 18px;
+}
+
+#unit-toggle {
+  margin-top: 15px;
+  padding: 9px 18px;
+  border: 1px solid #c8d9e8;
+  border-radius: 20px;
+  background: #f0f6fb;
+  color: #397db5;
+  cursor: pointer;
+}
+
+/* ---------- WEATHER DETAILS ---------- */
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.weather-details > * {
+  padding: 18px;
+  background: #f1f6fa;
+  border-radius: 14px;
+}
+
+/* ---------- FORECAST SECTION ---------- */
+
+.forecast-section {
+  margin-top: 30px;
+}
+
+.forecast-section h2 {
+  color: #294966;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.forecast-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.forecast-card {
+  background: white;
+  padding: 20px 12px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(42, 75, 105, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(42, 75, 105, 0.12);
+}
+
+.forecast-card p {
+  margin: 9px 0;
+  color: #71869a;
+  font-size: 14px;
+}
+
+.forecast-card p:first-child {
+  color: #294966;
   font-weight: bold;
 }
 
+.forecast-card p:nth-child(2) {
+  font-size: 32px;
+}
+
+/* ---------- ERROR MESSAGE ---------- */
+
+#error-message {
+  color: #d9534f;
+  margin-top: 12px;
+}
+
+/* ---------- MOBILE RESPONSIVENESS ---------- */
+
+@media (max-width: 650px) {
+  .weather-container {
+    padding: 25px 15px;
+  }
+
+  .weather-display {
+    padding: 25px 18px;
+  }
+
+  .forecast-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-details {
+    grid-template-columns: 1fr;
+  }
+
+  #temperature {
+    font-size: 52px;
+  }
+}
+.weather-display {
+  padding: 25px 35px;
+}
+
+#city-name {
+  margin: 0 0 5px;
+}
+
+#weather-icon {
+  margin: 5px 0;
+}
+
+#temperature {
+  margin: 5px 0;
+}
+
+#conditions {
+  margin: 5px 0;
+}
+
 .weather-details {
-  display: flex;
-  justify-content: space-around;
+  margin-top: 25px;
+  row-gap: 12px;
+}
+
+.weather-details > * {
+  padding: 15px;
+}
+
+#unit-toggle {
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  min-width: 150px;
   margin-top: 20px;
+  cursor: pointer;
+}
+
+/* COLOR ENHANCEMENTS */
+/* completely unnecessary but i felt like adding a little color  */
+/* Main background */
+body {
+  background: linear-gradient(135deg, #e6f2fa, #f5f9fc);
+}
+
+/* Main weather card */
+.weather-display {
+  border: 1px solid #e2edf5;
+  box-shadow: 0 12px 35px rgba(36, 71, 106, 0.1);
+}
+
+/* City heading */
+#city-name {
+  color: #24476a;
+}
+
+/* Main temperature */
+#temperature {
+  color: #24476a;
+}
+
+/* Weather conditions */
+#conditions {
+  color: #397db5;
+}
+
+/* Weather icon */
+#weather-icon {
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* Weather detail cards */
+.weather-details > * {
+  background: #eaf4fa;
+  border: 1px solid #dcebf5;
+  border-radius: 16px;
+  color: #315675;
+}
+
+/* Unit toggle */
+#unit-toggle {
+  background: #397db5;
+  color: white;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+#unit-toggle:hover {
+  background: #24476a;
+}
+
+/* Forecast cards */
+.forecast-card {
+  background: linear-gradient(160deg, #ffffff, #edf6fb);
+  border: 1px solid #dfebf3;
+}
+
+/* Forecast dates */
+.forecast-card p:first-child {
+  color: #397db5;
+}
+
+/* Forecast temperatures */
+.forecast-card p:nth-last-child(-n + 2) {
+  color: #24476a;
+  font-weight: 600;
+}
+
+/* Forecast heading */
+.forecast-section h2 {
+  color: #24476a;
+}
+
+/* Search button */
+.search-form button {
+  background: #397db5;
+}
+
+.search-form button:hover {
+  background: #24476a;
 }
