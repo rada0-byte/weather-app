@@ -157,3 +157,5 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 config.js
 api.env
+# Backend environment variables
+server/.env

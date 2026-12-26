@@ -9,29 +9,20 @@ export async function getWeatherData(city) {
   weatherController = controller;
 
   try {
-    const baseURL =
-      "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/";
+    const baseURL = "http://localhost:3000/api/weather";
 
-    const url = `${baseURL}${encodeURIComponent(city)}?unitGroup=metric&include=current&key=${window.API_KEY}&contentType=json`;
+    const url = `${baseURL}?city=${encodeURIComponent(city)}`;
 
     const response = await fetch(url, {
       signal: controller.signal,
     });
 
     if (!response.ok) {
-      if (response.status === 400 || response.status === 404) {
-        throw new Error("City not found. Please try another city.");
-      }
+      const errorData = await response.json();
 
-      if (response.status === 401) {
-        throw new Error("API authentication failed.");
-      }
-
-      if (response.status === 429) {
-        throw new Error("Too many requests. Please try again later.");
-      }
-
-      throw new Error("Something went wrong. Please try again.");
+      throw new Error(
+        errorData.error || "Something went wrong. Please try again.",
+      );
     }
 
     return await response.json();
