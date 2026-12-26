@@ -34,26 +34,20 @@ export function setLoading(isLoading) {
   }
 }
 
-function getWeatherIcon(data) {
-  const weatherConditions = data.currentConditions.conditions.toLowerCase();
+function getWeatherIcon(conditions) {
+  const weatherConditions = conditions.toLowerCase();
 
-  if (weatherConditions.includes("thunder")) {
-    return "⛈️";
-  } else if (weatherConditions.includes("snow")) {
-    return "❄️";
-  } else if (weatherConditions.includes("rain")) {
-    return "🌧️";
-  } else if (weatherConditions.includes("cloud")) {
-    return "☁️";
-  } else if (weatherConditions.includes("clear")) {
-    return "☀️";
-  } else {
-    return "🌤️";
-  }
+  if (weatherConditions.includes("thunder")) return "⛈️";
+  if (weatherConditions.includes("snow")) return "❄️";
+  if (weatherConditions.includes("rain")) return "🌧️";
+  if (weatherConditions.includes("cloud")) return "☁️";
+  if (weatherConditions.includes("clear")) return "☀️";
+
+  return "🌤️";
 }
 
 export function displayWeatherData(data) {
-  weatherIcon.textContent = getWeatherIcon(data);
+  weatherIcon.textContent = getWeatherIcon(data.currentConditions.conditions);
   cityName.textContent = data.resolvedAddress;
   temperature.textContent = `${data.currentConditions.temp} °C`;
   conditions.textContent = data.currentConditions.conditions;
@@ -68,6 +62,7 @@ export function displayWeatherData(data) {
 
   currentWeatherData = data;
   updateTemperatureDisplays();
+  updateForecastTemperatures();
 }
 
 export function displayError(error) {
@@ -104,6 +99,7 @@ unitToggle.addEventListener("click", () => {
     currentUnit === "C" ? "Switch to °F" : "Switch to °C";
 
   updateTemperatureDisplays();
+  updateForecastTemperatures();
 });
 
 export function displayForecast(data) {
@@ -113,19 +109,44 @@ export function displayForecast(data) {
     const card = document.createElement("div");
     card.classList.add("forecast-card");
 
+    const icon = document.createElement("p");
+    icon.textContent = getWeatherIcon(day.conditions);
+
     const date = document.createElement("p");
-    date.textContent = day.datetime;
+    date.textContent = new Date(day.datetime).toLocaleDateString("en-GB", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    });
 
     const conditions = document.createElement("p");
     conditions.textContent = day.conditions;
 
     const high = document.createElement("p");
-    high.textContent = `High: ${day.tempmax} °C`;
+    high.dataset.tempC = day.tempmax;
+    high.dataset.label = "High";
 
     const low = document.createElement("p");
-    low.textContent = `Low: ${day.tempmin} °C`;
+    low.dataset.tempC = day.tempmin;
+    low.dataset.label = "Low";
 
-    card.append(date, conditions, high, low);
+    card.append(date, icon, conditions, high, low);
     forecastContainer.appendChild(card);
+  });
+  updateForecastTemperatures();
+}
+
+function updateForecastTemperatures() {
+  const forecastTemps = forecastContainer.querySelectorAll("[data-temp-c]");
+
+  forecastTemps.forEach((element) => {
+    const celsius = Number(element.dataset.tempC);
+
+    if (currentUnit === "C") {
+      element.textContent = `${element.dataset.label}: ${celsius.toFixed(1)} °C`;
+    } else {
+      const fahrenheit = celsiusToFahrenheit(celsius);
+      element.textContent = `${element.dataset.label}: ${fahrenheit.toFixed(1)} °F`;
+    }
   });
 }
