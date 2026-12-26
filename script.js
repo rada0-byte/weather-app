@@ -6,6 +6,7 @@ import {
   displayWeatherData,
   displayError,
   setLoading,
+  displayForecast,
 } from "./ui.js";
 
 let latestRequest = 0;
@@ -27,6 +28,7 @@ searchForm.addEventListener("submit", async (event) => {
     if (requestId !== latestRequest || !data) return;
 
     displayWeatherData(data);
+    displayForecast(data);
   } catch (error) {
     if (requestId === latestRequest) {
       displayError(error);
