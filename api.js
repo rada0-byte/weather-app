@@ -9,8 +9,7 @@ export async function getWeatherData(city) {
   weatherController = controller;
 
   try {
-    const baseURL = "http://localhost:3000/api/weather";
-
+    const baseURL = "https://weather-app-er14.onrender.com/api/weather";
     const url = `${baseURL}?city=${encodeURIComponent(city)}`;
 
     const response = await fetch(url, {
